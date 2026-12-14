@@ -1,6 +1,6 @@
 # DEAD SIGNAL for Android · MOBILE-02
 
-This test build bundles the game and Three.js in a Capacitor WebView. It needs no game server after installation. Staging writes to `mobile/www/`. The generated Android project and test hooks stay out of the desktop game and Windows archive.
+This test build bundles the game and Three.js in a Capacitor WebView. It needs no game server after installation. Staging writes to `mobile/www/`. The generated Android project and test hooks stay out of the desktop game archive.
 
 ## Install the debug build
 
@@ -31,7 +31,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-On Windows use `gradlew.bat assembleDebug`. Skip the add command when the generated project already exists for the same Capacitor version. The output is `mobile/android/app/build/outputs/apk/debug/app-debug.apk`.
+Skip the add command when the generated project already exists for the same Capacitor version. The output is `mobile/android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## QA boundaries
 

@@ -16,8 +16,6 @@ export async function session(test, instrument, original = false) {
     page.on('pageerror', e => { errors.push(e.message); console.error(e); });
     page.on('console', m => { if (m.type() === 'error') console.error(m.text()); });
     await mkdir('.qa', { recursive: true });
-    // Never request native capture, even headless. Model the asynchronous
-    // change/error events and send relative movement only to the document.
     await page.addInitScript(() => {
       let locked = null;
       Object.defineProperty(document, 'pointerLockElement', { get: () => locked });

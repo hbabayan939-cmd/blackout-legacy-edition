@@ -5,9 +5,9 @@
 <img src="docs/dead-signal.jpg" width="100%" alt="DEAD SIGNAL — психологический хоррор в стиле PSX о заброшенной радиостанции" />
 
 [![PLAY ONLINE](https://img.shields.io/badge/PLAY_ONLINE-NO_INSTALL-c23b36?style=for-the-badge&logo=githubpages&logoColor=white)](https://count-rzy.github.io/blackout/)
-[![DOWNLOAD FOR WINDOWS](https://img.shields.io/badge/DOWNLOAD-WINDOWS_ZIP-273b4a?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/count-rzy/blackout/releases/latest/download/DEAD-SIGNAL-Windows.zip)
+[![DOWNLOAD FOR LINUX](https://img.shields.io/badge/DOWNLOAD-LINUX_TAR.GZ-273b4a?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases/latest/download/DEAD-SIGNAL-Linux.tar.gz)
 
-**[Играть онлайн](https://count-rzy.github.io/blackout/) · [Скачать для Windows](https://github.com/count-rzy/blackout/releases/latest/download/DEAD-SIGNAL-Windows.zip) · [Все релизы](https://github.com/count-rzy/blackout/releases)**
+**[Играть онлайн](https://count-rzy.github.io/blackout/) · [Скачать для Linux](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases/latest/download/DEAD-SIGNAL-Linux.tar.gz) · [Все релизы](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases)**
 
 *Пять вспышек. Восемь встреч. Одна жизнь.*
 
@@ -44,15 +44,14 @@
 
 Ничего скачивать и устанавливать не нужно. Открой ссылку в современном браузере на компьютере. Требуются **мышь, клавиатура и поддержка WebGL**. Полноценная поддержка смартфонов пока не заявлена.
 
-**Вариант 2 — скачать для Windows 11.**
+**Вариант 2 — скачать для Linux.**
 
-1. **[Скачай ZIP-архив последней версии](https://github.com/count-rzy/blackout/releases/latest/download/DEAD-SIGNAL-Windows.zip).**
-2. Распакуй архив целиком в удобную папку.
-3. Если Node.js ещё не установлен, один раз установи **[Node.js 24](https://nodejs.org/en/download)**.
-4. Запусти **`START_DEAD_SIGNAL.cmd`** двойным щелчком.
-5. Игра откроется по адресу **http://127.0.0.1:5173/**. Не закрывай окно запуска, пока играешь.
+1. **[Скачай архив последней версии](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases/latest/download/DEAD-SIGNAL-Linux.tar.gz)** и распакуй его.
+2. Установи **[Node.js 24](https://nodejs.org/en/download)** или новее, если его ещё нет.
+3. Открой папку игры в терминале и запусти `./START_DEAD_SIGNAL.sh`.
+4. Игра откроется в браузере по адресу **http://127.0.0.1:5173/**. Оставь терминал открытым, пока играешь.
 
-Для остановки локального сервера нажми **Enter** в окне запуска или закрой это окно. Можно создать ярлык CMD-файла на рабочем столе, но папку с игрой после этого лучше не перемещать.
+Для остановки локального сервера нажми **Enter** или **Ctrl+C** в терминале. Архив сохраняет право запуска скрипта; если оно потерялось, выполни `chmod +x START_DEAD_SIGNAL.sh`.
 
 **Важно:** Node.js нужен только для локального запуска скачанной версии. **Для игры онлайн он не требуется.** Установщик игры и права администратора не нужны.
 
@@ -126,7 +125,7 @@ npm start
 
 Use a modern **desktop** browser with WebGL, keyboard, and mouse. Mobile support is not guaranteed.
 
-**[Download for Windows](https://github.com/count-rzy/blackout/releases/latest/download/DEAD-SIGNAL-Windows.zip):** extract the ZIP, install [Node.js 24](https://nodejs.org/en/download) if needed, and double-click `START_DEAD_SIGNAL.cmd`. The game opens at **http://127.0.0.1:5173/**. Keep the launcher window open during play. Node.js is **not required** for the online version.
+**[Download for Linux](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases/latest/download/DEAD-SIGNAL-Linux.tar.gz):** extract the archive, install [Node.js 24](https://nodejs.org/en/download) or newer if needed, then run `./START_DEAD_SIGNAL.sh` from the game folder. The game opens at **http://127.0.0.1:5173/**. Keep the terminal open during play. Node.js is **not required** for the online version.
 
 ### Controls
 
@@ -161,4 +160,4 @@ See **[Development & QA](docs/DEVELOPMENT.md)** for architecture, testing, and b
 
 Copyright © 2026 **Suren Ayvazyan**. Original game code and assets are released under the **[Apache License 2.0](LICENSE)**; see [NOTICE](NOTICE). Bundled **[Three.js](https://threejs.org/)** retains its separate **[MIT license](vendor/LICENSE)**.
 
-[**Latest release**](https://github.com/count-rzy/blackout/releases/latest) · [**Source repository**](https://github.com/count-rzy/blackout)
+[**Latest release**](https://github.com/hbabayan939-cmd/blackout-linux-edition/releases/latest) · [**Source repository**](https://github.com/hbabayan939-cmd/blackout-linux-edition)

@@ -4,7 +4,6 @@ import { createInterface } from 'node:readline';
 import { serve, defaultPort } from './server.mjs';
 
 async function matchesGame(url) {
-  // Also recognize the pre-launcher static server, without trusting its title.
   for (const name of ['index.html', 'src/main.js', 'src/menu.js']) {
     const file = await readFile(new URL('../' + name, import.meta.url));
     const response = await fetch(url + name, {
@@ -22,13 +21,16 @@ async function matchesGame(url) {
 }
 
 function openBrowser(url) {
-  // Only the loopback URL built from the numeric listener port reaches START.
+  const command = process.platform === 'linux' ? 'xdg-open' :
+    process.platform === 'darwin' ? 'open' : null;
+  if (!command) return Promise.reject(Error('No supported desktop browser opener.'));
   return new Promise((resolve, reject) => {
-    const child = spawn(process.env.ComSpec, ['/d', '/c', 'start', url], {
-      windowsHide: true, stdio: 'ignore',
-    });
+    const child = spawn(command, [url], { stdio: 'ignore', detached: true });
     child.once('error', reject);
-    child.once('exit', code => code === 0 ? resolve() : reject(Error('START failed')));
+    child.once('spawn', () => {
+      child.unref();
+      resolve();
+    });
   });
 }
 

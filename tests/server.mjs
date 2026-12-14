@@ -11,7 +11,7 @@ export async function serve(port = 0) {
         const file = await readFile(new URL('../' + name, import.meta.url));
         res.writeHead(200, { 'Content-Type': types[name.split('.').pop()], 'Cache-Control': 'no-store' });
         return res.end(file);
-      } catch { /* fall through */ }
+      } catch {  }
     }
     res.writeHead(404).end();
   });

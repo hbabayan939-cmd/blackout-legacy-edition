@@ -1,5 +1,3 @@
-// Loaded only by Playwright. Drive the game's document handlers and advance
-// the real frame loop in 50 ms increments. Never write player or puzzle state.
 export function drive(snapshot, step) {
   const key = (code, down) => document.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
   const tap = code => { key(code, true); key(code, false); };
