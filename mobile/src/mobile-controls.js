@@ -1,4 +1,4 @@
-// Android-only touch adapter. The web and Windows versions are never patched.
+// Android-only touch adapter. The desktop web build is never patched.
 import { t, language, preference, save } from './src/locale.js';
 
 const film = document.querySelector('#film');

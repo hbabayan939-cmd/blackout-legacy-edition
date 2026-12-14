@@ -12,16 +12,16 @@ The first public release of **DEAD SIGNAL**, a short PSX-style survival horror g
 
 No downloads, account or Node.js installation required. Designed for desktop browsers with WebGL, sound, mouse and keyboard.
 
-### ⬇ Download for Windows (offline)
+### ⬇ Download for Linux (offline)
 
-**Asset: `DEAD-SIGNAL-Windows.zip`**
+**Asset: `DEAD-SIGNAL-Linux.tar.gz`**
 
-1. Download the attached ZIP asset below and extract it.
-2. Install [Node.js 24](https://nodejs.org/en/download) once if needed.
-3. Double-click `START_DEAD_SIGNAL.cmd` in the extracted game folder.
-4. Leave the launcher window running while playing.
+1. Download and extract the archive.
+2. Install [Node.js 24](https://nodejs.org/en/download) or newer if needed.
+3. Run `./START_DEAD_SIGNAL.sh` from the extracted game folder.
+4. Leave the terminal open while playing.
 
-The ZIP contains the playable game and local launcher — not an executable installer. The bundled game and 3D library can run offline after extraction.
+The archive contains the playable game and local shell launcher — not an installer. The bundled game and 3D library can run offline after extraction.
 
 ### What's included
 
@@ -30,7 +30,7 @@ The ZIP contains the playable game and local launcher — not an executable inst
 - **Eight encounters:** five frontal charges, three rear apparitions, plus an acoustic radio-desk stealth sequence.
 - **Procedural field puzzles:** archive timestamp, pump procedure and electrical routing are generated for each run, together with matching Russian/English clues.
 - **Atmospheric PSX-inspired 3D:** forest, station, radio tower, fog, distant silhouettes, sound design, and a cinematic ending.
-- **Russian and English**, fullscreen and a local Windows launcher.
+- **Russian and English**, fullscreen and a local Linux launcher.
 
 ### RU · Первый публичный релиз
 
@@ -38,12 +38,12 @@ The ZIP contains the playable game and local launcher — not an executable inst
 
 Пять вспышек, восемь встреч со Слушателем и одна жизнь. В игре два режима сложности, три головоломки со случайными решениями, русская локализация, полноценный звук и атмосфера PSX-хоррора.
 
-Для запуска без интернета скачай **`DEAD-SIGNAL-Windows.zip`**, распакуй архив и дважды нажми **`START_DEAD_SIGNAL.cmd`**. Для локального запуска необходим установленный **Node.js 24**. В браузерной версии ничего устанавливать не нужно.
+Для запуска без интернета скачай **`DEAD-SIGNAL-Linux.tar.gz`**, распакуй архив и запусти `./START_DEAD_SIGNAL.sh` в терминале из папки игры. Для локального запуска необходим **Node.js 24** или новее. В браузерной версии ничего устанавливать не нужно.
 
 ### Technical & licensing notes
 
 - Three.js is bundled for offline play; the game does not request microphone access.
-- Automated Node.js, browser journey, and Windows-launcher checks are maintained in GitHub Actions.
+- Automated Node.js and browser journey checks cover the game and local server.
 - The game's original source code and assets are under **Apache-2.0** (© 2026 Suren Ayvazyan); bundled **Three.js** retains its separate **MIT License**.
 - The published game requires a desktop browser with working WebGL. Real-world playtime and audio perception vary by system.
 

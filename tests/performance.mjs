@@ -1,7 +1,5 @@
 import { session } from './session.mjs';
 
-// Keep the real RAF, renderer and simulation. Sample the forest approach,
-// including one defense, with one warm-up second excluded.
 await session(async page => {
   const result = await page.evaluate(async () => {
     document.querySelector('#start').click();
