@@ -1,6 +1,15 @@
-# DEAD SIGNAL — Changelog
+# BLACKOUT: Legacy Edition — Changelog
 
-## v1.0.0 · Public release · 2026-12-12
+## v1.1.0-alpha.1 — Experimental Legacy Edition (release draft)
+
+- Added an experimental inventory interface for desktop and mobile layouts.
+- Added a dedicated flashlight slot and three separate fuse slots.
+- Added live flashlight-charge display and visual feedback when collecting fuses.
+- Continued development of the mobile interface and touch-control experience.
+
+> This entry describes the planned first Legacy Edition pre-release. Move it to the published section and update the version/date when the release is actually published.
+
+## DEAD SIGNAL v1.0.0 · Original public release · 2026-12-12
 
 First public playable release: both Normal and Hardcore modes, eight mandatory Listener encounters, five non-renewable flashes, three randomized field puzzles with synchronized RU/EN clues, native fullscreen, improved sprint/jump physics, headless browser regression tests, a Linux shell launcher, GitHub Pages web version, and Apache-2.0 licensing for original code.
 
