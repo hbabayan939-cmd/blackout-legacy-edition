@@ -10,13 +10,26 @@ export function player(camera, walls, roads = []) {
   const position = new T.Vector3(-4, 1.62, 58);
   const direction = new T.Vector3(),
     delta = new T.Vector3();
-  let feet = 0, velocity = 0, moving = false, grounded = true, support;
+  let feet = 0, velocity = 0, moving = false, grounded = true, support, longJump = false;
+  let jumpBuffer = 0;
   let vx = 0, vz = 0;
-  const radius = 0.29, height = 1.86, jumpSpeed = 4.7;
+  const radius = 0.29, height = 1.86, jumpSpeed = 4.7, longJumpSpeed = 6.3;
   function jump() {
+    jumpBuffer = 0.18;
     if (!grounded) return;
+    launch();
+  }
+  function launch() {
+    const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
+    const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
+    longJump = !!(forward || right);
     grounded = false;
-    velocity = jumpSpeed;
+    velocity = longJump ? longJumpSpeed : jumpSpeed;
+    if (longJump) {
+      const speed = 7.5 / (Math.hypot(forward, right) || 1);
+      vx = (right * Math.cos(yaw) - forward * Math.sin(yaw)) * speed;
+      vz = (-right * Math.sin(yaw) - forward * Math.cos(yaw)) * speed;
+    }
   }
   // Index expanded wall bounds once. Both feet and sight rays use the same grid.
   const cells = new Map();
@@ -92,19 +105,27 @@ export function player(camera, walls, roads = []) {
       feet = floor;
       velocity = 0;
       grounded = true;
+      longJump = false;
     } else grounded = false;
   }
 
   function move(dt, attack) {
+    // Buffer taps across a landing frame and auto-hop while jump stays held.
+    if (keys.has('Space')) jumpBuffer = 0.18;
+    else jumpBuffer = Math.max(0, jumpBuffer - dt);
+    if (grounded && jumpBuffer > 0) {
+      jumpBuffer = 0;
+      launch();
+    }
     const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
     const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
     const run = keys.has('ShiftLeft') || keys.has('ShiftRight');
-    const speed = (run ? 4.5 : 2.3) / (Math.hypot(forward, right) || 1);
+    const speed = (longJump ? 7.5 : run ? 4.5 : 2.3) / (Math.hypot(forward, right) || 1);
     const wantX = (right * Math.cos(yaw) - forward * Math.sin(yaw)) * speed;
     const wantZ = (-right * Math.sin(yaw) - forward * Math.cos(yaw)) * speed;
     // Don't lose takeoff velocity to a one-frame key gap or an abrupt turn.
     // Steering changes velocity gradually in mid-air, never the speed cap.
-    if (grounded || (velocity === jumpSpeed && (forward || right)) || (vx === 0 && vz === 0)) {
+    if (grounded || ((velocity === jumpSpeed || velocity === longJumpSpeed) && (forward || right)) || (vx === 0 && vz === 0)) {
       vx = wantX;
       vz = wantZ;
     } else if (forward || right) {

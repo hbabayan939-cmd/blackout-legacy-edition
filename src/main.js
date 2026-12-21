@@ -205,12 +205,17 @@ function boot() {
     } else if (target.id) {
       useControl(target.id);
     } else {
+      const fuseSlot = fuses.indexOf(target);
       const trace = [
         t('trace0'),
         t('trace1'),
         t('trace2'),
       ][fuses.indexOf(target)];
       target.taken = true;
+      const slot = $('#slot-fuse-' + (fuseSlot + 1));
+      slot.classList.add('has-item');
+      slot.classList.remove('empty-pickup');
+      slot.setAttribute('aria-label', 'Fuse ' + (fuseSlot + 1));
       target.parts.forEach((m) => (m.visible = false));
       target.halo.visible = false;
       count++;
@@ -243,6 +248,7 @@ function boot() {
   function cells() {
     battery.textContent = '▮'.repeat(attacks.charges) + '▯'.repeat(5 - attacks.charges);
     battery.setAttribute('aria-label', t('flash') + ' ' + attacks.charges + '/5');
+    $('#slot-charges').textContent = attacks.charges;
   }
   const ui = menus(screen, {
     begin,
@@ -300,6 +306,11 @@ function boot() {
     walker = player(camera, world.walls, world.roads);
     updateEvents.reset(walker);
     for (const fuse of fuses) fuse.taken = false;
+    for (let i = 1; i <= 3; i++) {
+      const slot = $('#slot-fuse-' + i);
+      slot.classList.remove('has-item', 'empty-pickup');
+      slot.setAttribute('aria-label', 'Empty fuse slot');
+    }
     for (const wheel of kit.wheels) wheel.rotation.z = wheel.userData.turn = 0;
     count = time = messageUntil = 0;
     powered = false;

@@ -151,7 +151,7 @@ function action(button, code, flash = false) {
   });
 }
 action($('#ds-use'), 'KeyE');
-action($('#ds-jump'), 'Space');
+bind($('#ds-jump'), () => key('Space', true), null, () => key('Space', false));
 action($('#ds-flash'), '', true);
 action($('#ds-pause'), 'Escape');
 for (const button of ui.querySelectorAll('#ds-puzzle button')) action(button, button.dataset.key);
