@@ -16,6 +16,15 @@
     <div id="interference"></div>
     <section id="hud" hidden>
       <div id="count"><i></i> <span data-text="fuses"></span> <strong>0/3</strong></div>
+      <div id="inventory" aria-label="Inventory">
+        <div class="inventory-slot has-item" id="slot-flashlight" aria-label="Flashlight">
+          <span class="slot-number">1</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h10l2 6-3 4v10l-2 4h-4l-2-4V14l-3-4 2-6Zm-2 6h14M13 18h6"/></svg>
+          <output id="slot-charges">5</output>
+        </div>
+        <div class="inventory-slot" id="slot-fuse-1" aria-label="Empty fuse slot"><span class="slot-number">2</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5v5m12-5v5M8 10h16v12H8zM10 22v5m12-5v5M12 14h8v4h-8z"/></svg></div>
+        <div class="inventory-slot" id="slot-fuse-2" aria-label="Empty fuse slot"><span class="slot-number">3</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5v5m12-5v5M8 10h16v12H8zM10 22v5m12-5v5M12 14h8v4h-8z"/></svg></div>
+        <div class="inventory-slot" id="slot-fuse-3" aria-label="Empty fuse slot"><span class="slot-number">4</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5v5m12-5v5M8 10h16v12H8zM10 22v5m12-5v5M12 14h8v4h-8z"/></svg></div>
+      </div>
       <div id="battery"><span data-text="flash"></span> <kbd data-text="rmb"></kbd>
         <output></output>
       </div>

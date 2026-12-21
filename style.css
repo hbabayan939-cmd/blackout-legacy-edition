@@ -215,6 +215,35 @@ kbd {
 #count strong {
   font-size: 18px;
 }
+#inventory {
+  position: absolute;
+  top: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #84939a88;
+  background: #071018c9;
+  box-shadow: 0 3px 14px #0009, inset 0 0 0 1px #071018;
+}
+.inventory-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #607078a8;
+  background: linear-gradient(145deg, #18242bd9, #080e14e8);
+  color: #7e8d92;
+  box-shadow: inset 0 0 10px #0008;
+}
+.inventory-slot.has-item { color: #d2e4e7; border-color: #9bb5bb; }
+.inventory-slot svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.inventory-slot output { position: absolute; right: 3px; bottom: 1px; color: #d5f2ff; font-size: 10px; text-shadow: 0 1px 3px #000; }
+.slot-number { position: absolute; top: 2px; left: 4px; font-size: 9px; color: #839195; }
+.inventory-slot.has-item .slot-number { color: #c5d4d6; }
+.inventory-slot.empty-pickup { color: #efb773; border-color: #efb773; background: #292015e8; }
 #dot {
   position: absolute;
   left: 50%;
